@@ -1,30 +1,19 @@
-import { useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
-import NavBar from '../components/NavBar';
+import { useState, useEffect } from "react";
+import { Outlet } from "react-router-dom";
 
-const DirectorContainer = () => {
-    const [directors, setDirectors] = useState([])
+function DirectorContainer() {
+  const [directors, setDirectors] = useState([]);
 
-    useEffect(() => {
-        fetch("http://localhost:4000/directors")
-        .then(r => {
-            if (!r.ok) { throw new Error("failed to fetch directors") }
-            return r.json()
-        })
-        .then(setDirectors)
-        .catch(console.log)
-    }, [])
+  useEffect(() => {
+    fetch("http://localhost:4000/directors")
+      .then((res) => res.json())
+      .then((data) => setDirectors(data))
+      .catch((err) => console.error("Fetch error:", err));
+  }, []);
 
-    return (
-        <>
-            <NavBar />
-            <main>
-                <h1>Welcome to the Director's Directory!</h1>
-                {/* Child routes render here and receive directors via context */}
-                <Outlet context={{ directors, setDirectors }} />
-            </main>
-        </>
-    );
+  return (
+    <Outlet context={{ directors, setDirectors }} />
+  );
 }
 
 export default DirectorContainer;

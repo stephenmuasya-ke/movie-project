@@ -1,22 +1,28 @@
-import { useOutletContext, useParams } from 'react-router-dom'
+import { useParams, useOutletContext } from "react-router-dom";
 
 function MovieCard() {
-    const { director } = useOutletContext()
-    const { movieId } = useParams()
+  const { movieId } = useParams();
+  const { director } = useOutletContext();
 
-    if (!director) return <h2>Director not found</h2>
+  if (!director || !director.movies) {
+    return <h2>Loading movie...</h2>;
+  }
 
-    const movie = director.movies.find(m => String(m.id) === String(movieId))
+  const movie = director.movies.find(
+    (m) => String(m.id) === String(movieId)
+  );
 
-    if (!movie) return <h2>Movie not found</h2>
+  if (!movie) {
+    return <h2>Movie not found</h2>;
+  }
 
-    return (
-        <div>
-            <h2>{movie.title}</h2>
-            <p>⏱️ Duration: {movie.time} minutes</p>
-            <p>🎬 Genres: {movie.genres.join(", ")}</p>
-        </div>
-    )
+  return (
+    <div className="card">
+      <h2>🎬 {movie.title}</h2>
+      <p><strong>Genre:</strong> {movie.genre}</p>
+      <p><strong>Year:</strong> {movie.year}</p>
+    </div>
+  );
 }
 
-export default MovieCard
+export default MovieCard;

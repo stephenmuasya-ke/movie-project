@@ -1,33 +1,47 @@
-import React from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Home from './pages/Home'
-import About from './pages/About'
-import DirectorContainer from './pages/DirectorContainer'
-import DirectorList from './pages/DirectorList'
-import DirectorCard from './pages/DirectorCard'
-import DirectorForm from './pages/DirectorForm'
-import MovieCard from './pages/MovieCard'
-import MovieForm from './pages/MovieForm'
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 
-const App = () => {
-    return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
+import Home from "./pages/Home";
+import About from "./pages/About";
 
-                {/* DirectorContainer fetches directors and provides them via Outlet context */}
-                <Route path="/directors" element={<DirectorContainer />}>
-                    <Route index element={<DirectorList />} />
-                    <Route path="new" element={<DirectorForm />} />
-                    <Route path=":directorId" element={<DirectorCard />}>
-                        <Route path="movies/new" element={<MovieForm />} />
-                        <Route path="movies/:movieId" element={<MovieCard />} />
-                    </Route>
-                </Route>
-            </Routes>
-        </BrowserRouter>
-    )
+import DirectorContainer from "./pages/DirectorContainer";
+import DirectorList from "./pages/DirectorList";
+import DirectorForm from "./pages/DirectorForm";
+import DirectorCard from "./pages/DirectorCard";
+
+import MovieForm from "./pages/MovieForm";
+import MovieCard from "./pages/MovieCard";
+
+function App() {
+  return (
+    <Routes>
+      {/* HOME */}
+      <Route path="/" element={<Home />} />
+
+      {/* ABOUT */}
+      <Route path="/about" element={<About />} />
+
+      {/* DIRECTORS WRAPPER */}
+      <Route path="/directors" element={<DirectorContainer />}>
+        
+        {/* LIST */}
+        <Route index element={<DirectorList />} />
+
+        {/* NEW DIRECTOR */}
+        <Route path="new" element={<DirectorForm />} />
+
+        {/* SINGLE DIRECTOR (PARENT OF MOVIES) */}
+        <Route path=":id" element={<DirectorCard />}>
+
+          {/* MOVIES MUST BE NESTED INSIDE DIRECTOR */}
+          <Route path="movies/new" element={<MovieForm />} />
+          <Route path="movies/:movieId" element={<MovieCard />} />
+
+        </Route>
+
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;
